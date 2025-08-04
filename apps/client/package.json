@@ -1,5 +1,5 @@
 {
-  "name": "@meaven-test/meaven-test",
+  "name": "@meaven-test/client",
   "private": true,
   "type": "module",
   "scripts": {},

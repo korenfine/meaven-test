@@ -1,101 +1,181 @@
-# MeavenTest
+# Reaction Time Game
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+A web application that tests and provides feedback on user reaction time and quick decision making.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## Features
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+- **Reaction Time Testing**: Users must react to visual indicators within 1 second
+- **Multiple Game States**: Waiting, showing indicator, and feedback phases
+- **User Management**: Create and track users with their successful steps
+- **External API Integration**: 
+  - Genderize.io for gender detection
+  - Random User Generator for mock data enrichment
+- **Leaderboard**: Track all users sorted by successful steps
+- **Real-time Feedback**: Immediate feedback for correct/incorrect responses
 
-## Run tasks
+## Game Rules
 
-To run the dev server for your app, use:
+1. **Start**: Enter username and click START
+2. **Waiting Phase**: Wait 2-5 seconds for indicator to appear
+3. **Reaction Phase**: When indicator appears, press:
+   - `'a'` if indicator is on the **left** side
+   - `'l'` if indicator is on the **right** side
+4. **Feedback**: You have 1 second to react
+5. **Results**:
+   - **Success**: Correct key pressed while indicator is visible
+   - **Too Soon**: Any key pressed during waiting phase
+   - **Wrong Key**: Incorrect key pressed during reaction phase
+   - **Too Late**: No key pressed within 1 second
 
-```sh
-npx nx serve meaven-test
+## Tech Stack
+
+- **Frontend**: React + TypeScript + Vite
+- **Backend**: Node.js + Express + TypeScript
+- **Monorepo**: Nx workspace
+- **Styling**: SCSS
+- **APIs**: Genderize.io, Random User Generator
+
+## Project Structure
+
+```
+meaven-test/
+├── apps/
+│   ├── client/          # React frontend
+│   │   ├── src/
+│   │   │   ├── components/
+│   │   │   │  ├── Game
+│   │   │   │  ├── StartScreen
+│   │   │   ├── interfaces/
+│   │   │   ├── pages/
+│   │   │   ├── services/
+│   │   │   │── main.tsx
+│   │   │   └── styles.scss
+│   │   └── index.html
+│   └── api/                  # Express backend
+│       ├── src/
+│       │   ├── api/
+│       │   ├── apiClient/
+│       │   ├── controllers/
+│       │   ├── middlewares/
+│       │   ├── models/
+│       │   ├── routes/
+│       │   ├── services/
+│       │   ├── storages/
+│       │   ├── utils/
+│       │   └── validators/
+│       └── main.ts
+└── package.json
 ```
 
-To create a production bundle:
+## Installation
 
-```sh
-npx nx build meaven-test
+1. **Clone the repository** (if not already done)
+2. **Install dependencies**:
+   ```bash
+   npm install --legacy-peer-deps
+   ```
+
+## Running the Application
+
+### Development Mode (Recommended)
+
+Run both frontend and backend simultaneously:
+```bash
+npm run dev
 ```
 
-To see all available targets to run for a project, run:
+This will start:
+- Frontend: http://localhost:4200
+- Backend: http://localhost:3001
 
-```sh
-npx nx show project meaven-test
+### Individual Services
+
+**Frontend only:**
+```bash
+npm run dev:frontend
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
-
-```sh
-npx nx g @nx/react:app demo
+**Backend only:**
+```bash
+npm run dev:backend
 ```
 
-To generate a new library, use:
+### Production Build
 
-```sh
-npx nx g @nx/react:lib mylib
+```bash
+npm run build
 ```
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+## API Endpoints
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### User Management
+- `POST /api/users` - Create a new user
+- `PUT /api/users/:id` - Update user's successful steps
+- `GET /api/users/:id` - Get user by ID
+- `GET /api/users/username/:username` - Get user by username
 
-## Set up CI!
+### Leaderboard
+- `GET /api/users/leaderboard/all` - Get all users sorted by successful steps
 
-### Step 1
+### Health Check
+- `GET /health` - API health status
 
-To connect to Nx Cloud, run the following command:
+## Testing
 
-```sh
-npx nx connect
+```bash
+npm run test
 ```
 
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
+## Linting
 
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
+```bash
+npm run lint
 ```
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## How to Play
 
-## Install Nx Console
+1. **Start the application** using `npm run dev`
+2. **Open your browser** and navigate to http://localhost:4200
+3. **Enter your username** and click START
+4. **Wait for the indicator** to appear (2-5 seconds)
+5. **React quickly** by pressing:
+   - `'a'` for left side indicator
+   - `'l'` for right side indicator
+6. **Watch for feedback** and continue playing
+7. **Track your progress** with successful steps counter
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+## External API Integration
 
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+The backend automatically enriches user data with:
 
-## Useful links
+1. **Gender Detection** (Genderize.io):
+   - Probability > 0.95: Determined gender
+   - Probability ≤ 0.95: "undetermined"
 
-Learn more:
+2. **Mock Data** (Random User Generator):
+   - Based on detected gender
+   - Includes name, location, contact info, and profile picture
 
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Development Notes
 
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- **In-memory Storage**: User data is stored in memory (resets on server restart)
+- **CORS Enabled**: Frontend can communicate with backend
+- **Error Handling**: Comprehensive error handling for API calls
+- **Responsive Design**: Works on desktop and mobile devices
+- **TypeScript**: Full type safety for both frontend and backend
+
+## Troubleshooting
+
+1. **Port Conflicts**: Ensure ports 3001 and 4200 are available
+2. **API Errors**: Check if external APIs (Genderize.io, Random User Generator) are accessible
+3. **Build Issues**: Run `npm install` to ensure all dependencies are installed
+4. **Node Version**: Ensure you're using Node.js 18+ (warnings may appear but app should work)
+
+## Future Enhancements
+
+- Persistent database storage
+- User authentication
+- Advanced statistics and analytics
+- Sound effects and animations
+- Multiplayer mode
+- Custom difficulty levels
